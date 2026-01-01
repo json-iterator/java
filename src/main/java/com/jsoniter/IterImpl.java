@@ -183,13 +183,12 @@ class IterImpl {
                 skipString(iter);
                 return Any.lazyString(iter.buf, start, iter.head);
             case 't':
-                skipFixedBytes(iter, 3);
-                return Any.wrap(true);
             case 'f':
-                skipFixedBytes(iter, 4);
-                return Any.wrap(false);
+                iter.unreadByte();
+                return Any.wrap(iter.readBoolean());
             case 'n':
-                skipFixedBytes(iter, 3);
+                iter.unreadByte();
+                iter.readNull();
                 return Any.wrap((Object) null);
             case '[':
                 skipArray(iter);

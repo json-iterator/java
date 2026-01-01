@@ -35,12 +35,14 @@ class IterImplSkip {
             case '9':
                 IterImpl.skipUntilBreak(iter);
                 return;
-            case 't':
             case 'n':
-                IterImpl.skipFixedBytes(iter, 3); // true or null
+                iter.unreadByte();
+                iter.readNull();
                 return;
+            case 't':
             case 'f':
-                IterImpl.skipFixedBytes(iter, 4); // false
+                iter.unreadByte();
+                iter.readBoolean(); // true or false
                 return;
             case '[':
                 IterImpl.skipArray(iter);
