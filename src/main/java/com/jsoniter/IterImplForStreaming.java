@@ -326,16 +326,12 @@ class IterImplForStreaming {
                 byte[] copied = copySkippedBytes(iter);
                 return Any.lazyString(copied, 0, copied.length);
             case 't':
-                skipFixedBytes(iter, 3);
-                iter.skipStartedAt = -1;
-                return Any.wrap(true);
             case 'f':
-                skipFixedBytes(iter, 4);
-                iter.skipStartedAt = -1;
-                return Any.wrap(false);
+                iter.unreadByte();
+                return Any.wrap(iter.readBoolean());
             case 'n':
-                skipFixedBytes(iter, 3);
-                iter.skipStartedAt = -1;
+                iter.unreadByte();
+                iter.readNull();
                 return Any.wrap((Object) null);
             case '[':
                 skipArray(iter);

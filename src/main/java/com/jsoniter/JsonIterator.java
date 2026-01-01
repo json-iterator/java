@@ -163,21 +163,34 @@ public class JsonIterator implements Closeable {
             unreadByte();
             return false;
         }
-        IterImpl.skipFixedBytes(this, 3); // null
-        return true;
+        if (IterImpl.readByte(this) == 'u' &&
+            IterImpl.readByte(this) == 'l' &&
+            IterImpl.readByte(this) == 'l') {
+            return true; // null
+        }
+        throw reportError("readNull", "expect null");
     }
 
     public final boolean readBoolean() throws IOException {
         byte c = IterImpl.nextToken(this);
         if ('t' == c) {
-            IterImpl.skipFixedBytes(this, 3); // true
-            return true;
+            if (IterImpl.readByte(this) == 'r' &&
+                IterImpl.readByte(this) == 'u' &&
+                IterImpl.readByte(this) == 'e') {
+                return true;
+            }
+            throw reportError("readBoolean", "expect true");
         }
         if ('f' == c) {
-            IterImpl.skipFixedBytes(this, 4); // false
-            return false;
+            if (IterImpl.readByte(this) == 'a' &&
+                IterImpl.readByte(this) == 'l' &&
+                IterImpl.readByte(this) == 's' &&
+                IterImpl.readByte(this) == 'e') {
+                return false;
+            }
+            throw reportError("readBoolean", "expect false");
         }
-        throw reportError("readBoolean", "expect t or f, found: " + c);
+        throw reportError("readBoolean", "expect true or false");
     }
 
     public final short readShort() throws IOException {

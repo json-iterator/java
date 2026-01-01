@@ -8,8 +8,10 @@ class IterImplObject {
         byte c = IterImpl.nextToken(iter);
         switch (c) {
             case 'n':
-                IterImpl.skipFixedBytes(iter, 3);
-                return null;
+                iter.unreadByte();
+                if (iter.readNull()) {
+                    return null;
+                }
             case '{':
                 c = IterImpl.nextToken(iter);
                 if (c == '"') {
